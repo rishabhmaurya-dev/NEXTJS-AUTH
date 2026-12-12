@@ -7,7 +7,7 @@ export async function signAccessToken(payload) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("15m")
+    .setExpirationTime("30s")
     .sign(accessKey);
 }
 
