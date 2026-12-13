@@ -1,7 +1,11 @@
 import { SignJWT, jwtVerify } from "jose";
 
-const accessKey = new TextEncoder().encode(process.env.ACCESS_TOKEN_SECRET);
-const refreshKey = new TextEncoder().encode(process.env.REFRESH_TOKEN_SECRET);
+export const accessKey = new TextEncoder().encode(
+  process.env.ACCESS_TOKEN_SECRET,
+);
+export const refreshKey = new TextEncoder().encode(
+  process.env.REFRESH_TOKEN_SECRET,
+);
 
 export async function signAccessToken(payload) {
   return new SignJWT(payload)
